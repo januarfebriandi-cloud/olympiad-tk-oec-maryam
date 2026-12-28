@@ -1,6 +1,6 @@
 # All Olympiad Level TK held by OEC · Maryam Edition
 
-Aplikasi latihan interaktif **All Olympiad Level TK held by OEC** (100% offline-ready, single-file HTML) dengan total **1.390 soal** dari **58 paket** dan **7 kompetisi** (AKMII, Andromeda, KMII, Kompetisi Akademik, OPLAS, ORION, VENUS).
+Aplikasi latihan interaktif **All Olympiad Level TK held by OEC** (100% offline-ready, single-file HTML) dengan total **1.490 soal** dari **62 paket** dan **7 kompetisi** (AKMII, Andromeda, KMII, Kompetisi Akademik, OPLAS, ORION, VENUS — termasuk **VENUS Final Nasional 2026**).
 
 ## Fitur Utama
 - **Mode Aplikasi & Mode Kertas (Stylus)**: Latihan interaktif dengan suara & efek audio, atau lembar ujian kertas dengan deteksi tanda silang (X) stylus.
