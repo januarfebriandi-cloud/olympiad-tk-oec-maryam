@@ -3207,6 +3207,158 @@ const VN26_CODING = [
  { q:'Pasangkan gambar ini sesuai jumlah bendanya!', img: ROWS('soccer_ball', [5,4]), opts:['7','8','3','9'], digits:true, ans:3, ex:'Ada 5 + 4 = 9 bola sepak.', ...TARIK(25) },
 ];
 
+/* ===================== VENUS Penyisihan 2026 (Babak Penyisihan · Kompetisi ke-IV 2026 · TK) ===================== */
+const VP26 = {
+  helmet: () => svg(`<path d="M18 58 q0 -38 34 -38 q30 0 32 34 q0 14 -12 22 h-14 q-6 -10 -16 -10 h-14 q-10 0 -10 -8z" fill="#e53945" stroke="#8a1a24" stroke-width="2.5"/><path d="M52 20 q24 2 28 24 l-22 2 q-6 -14 -6 -26z" fill="#bfe6ff" stroke="#5b8cc8" stroke-width="2"/><path d="M32 68 q12 18 28 16 q8 -2 12 -10" fill="none" stroke="#2a2440" stroke-width="4" stroke-linecap="round"/><ellipse cx="38" cy="34" rx="8" ry="4" fill="#fff" opacity=".35" transform="rotate(-20 38 34)"/>`),
+  marbles4: () => WSV(`<rect x="4" y="4" width="232" height="142" rx="14" fill="#dff4d8"/>${[[42,36,'#e8424f'],[198,36,'#4fa3ee'],[42,106,'#ffc21f'],[198,106,'#9a6cf0']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="16" fill="#ffd2ad" stroke="#2a2440" stroke-width="2"/><path d="M${x-14} ${y-4} q14 -18 28 0" fill="#3a2414"/><circle cx="${x-5}" cy="${y}" r="2" fill="#2a2440"/><circle cx="${x+5}" cy="${y}" r="2" fill="#2a2440"/><path d="M${x-14} ${y+16} h28 l4 18 h-36z" fill="${c}"/>`).join('')}<circle cx="120" cy="76" r="28" fill="#fff4cf" stroke="#d8b46a" stroke-width="2.5"/>${[[108,68,'#e8424f'],[132,68,'#4fa3ee'],[108,86,'#3fae5a'],[132,86,'#ffc21f']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="#2a2440" stroke-width="1.5"/>`).join('')}`, '0 0 240 150'),
+  market: () => svg(`<rect x="6" y="10" width="88" height="80" rx="10" fill="#fff4e0"/><path d="M8 32 l8 -16 h68 l8 16z" fill="#e8424f"/>${[16,32,48,64,80].map(x=>`<path d="M${x} 16 l-2 16 h8 l2 -16z" fill="#fff"/>`).join('')}<rect x="14" y="56" width="72" height="28" rx="4" fill="#c8844a" stroke="#7a4a26" stroke-width="2"/>${[[24,52,'#e8424f'],[34,50,'#ff8a2a'],[44,52,'#ffd23f'],[56,52,'#4fae3a'],[66,50,'#3f9a3a'],[76,52,'#8a38a8']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${c}"/>`).join('')}<circle cx="50" cy="40" r="8" fill="#ffd2ad"/><path d="M36 38 l14 -10 l14 10z" fill="#d8b06a"/>`),
+  brushTeeth: () => svg(`<rect x="6" y="8" width="88" height="84" rx="12" fill="#e6f4ff"/><circle cx="50" cy="44" r="24" fill="#ffd2ad"/><path d="M26 40 q24 -28 48 0" fill="#5a3418"/><circle cx="41" cy="42" r="2.6" fill="#2a2440"/><circle cx="59" cy="42" r="2.6" fill="#2a2440"/><rect x="40" y="52" width="20" height="8" rx="4" fill="#fff" stroke="#2a2440" stroke-width="1.5"/><line x1="22" y1="56" x2="54" y2="56" stroke="#4fa3ee" stroke-width="5" stroke-linecap="round"/><rect x="48" y="51" width="10" height="5" rx="1" fill="#fff"/>${[[46,50,3.5],[55,49,4],[62,54,3.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#9fd8ff" stroke-width="1.2"/>`).join('')}<path d="M28 70 h44 l4 20 h-52z" fill="#4fa3ee"/>`),
+  workTogether: () => svg(`<rect x="6" y="10" width="88" height="80" rx="10" fill="#fff3e0"/><rect x="38" y="66" width="24" height="16" rx="2" fill="#e8424f" stroke="#2a2440" stroke-width="1.5"/><rect x="41" y="50" width="18" height="16" rx="2" fill="#ffc21f" stroke="#2a2440" stroke-width="1.5"/><rect x="44" y="36" width="12" height="14" rx="2" fill="#4fa3ee" stroke="#2a2440" stroke-width="1.5"/><circle cx="22" cy="44" r="11" fill="#ffd2ad"/><path d="M11 42 q11 -14 22 0" fill="#5a3418"/><path d="M12 56 h20 l2 26 h-24z" fill="#4fa3ee"/><circle cx="78" cy="44" r="11" fill="#ffd2ad"/><path d="M67 42 q11 -14 22 0" fill="#3a2414"/><path d="M68 56 h20 l2 26 h-24z" fill="#ff7eaa"/>`),
+  ballBetween: () => WSV(`<rect x="8" y="42" width="76" height="68" rx="4" fill="#d8a264" stroke="#7a4a26" stroke-width="3"/><line x1="8" y1="64" x2="84" y2="64" stroke="#9a6434" stroke-width="2"/><line x1="8" y1="88" x2="84" y2="88" stroke="#9a6434" stroke-width="2"/><rect x="156" y="42" width="76" height="68" rx="4" fill="#d8a264" stroke="#7a4a26" stroke-width="3"/><line x1="156" y1="64" x2="232" y2="64" stroke="#9a6434" stroke-width="2"/><line x1="156" y1="88" x2="232" y2="88" stroke="#9a6434" stroke-width="2"/>${CD.E('basketball',92,54,56)}`, '0 24 240 96'),
+  catBehind: () => WSV(`<rect x="4" y="4" width="192" height="142" rx="14" fill="#f3f1fa"/>${CD.E('cat',24,62,64)}<rect x="64" y="28" width="90" height="64" rx="18" fill="#a890f0" stroke="#4a3a7a" stroke-width="3"/><rect x="52" y="76" width="114" height="28" rx="12" fill="#8a6cf0" stroke="#4a3a7a" stroke-width="3"/><rect x="64" y="104" width="12" height="26" rx="4" fill="#8a5533"/><rect x="142" y="104" width="12" height="26" rx="4" fill="#8a5533"/>`, '0 0 200 150'),
+  flashlight: () => svg(`<rect x="4" y="8" width="92" height="84" rx="12" fill="#181826"/><polygon points="56,42 94,16 94,84 56,58" fill="#fff29a" opacity=".88"/><g transform="rotate(-12 40 52)"><rect x="10" y="44" width="38" height="16" rx="4" fill="#8da88d" stroke="#4a624a" stroke-width="2"/><path d="M48 40 l12 -4 v32 l-12 -4z" fill="#b4ccb4" stroke="#4a624a" stroke-width="2"/><rect x="26" y="48" width="10" height="6" rx="2" fill="#ffd23f"/></g>`),
+  crosswalk: () => svg(`<rect x="4" y="10" width="92" height="80" rx="10" fill="#5e6575"/>${[18,34,50,66,82].map(y=>`<rect x="16" y="${y}" width="68" height="8" rx="2" fill="#fff"/>`).join('')}<circle cx="34" cy="40" r="9" fill="#ffd2ad"/><path d="M24 50 h20 l2 22 h-24z" fill="#4fa3ee"/><circle cx="64" cy="40" r="9" fill="#ffd2ad"/><path d="M54 50 h20 l2 22 h-24z" fill="#ff7eaa"/><circle cx="82" cy="24" r="10" fill="#e8282f"/><text x="82" y="27.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="6.5" fill="#fff">STOP</text>`),
+  marker: () => svg(`<g transform="rotate(-20 50 50)"><rect x="10" y="38" width="18" height="24" rx="4" fill="#2f5fe0"/><rect x="28" y="38" width="48" height="24" fill="#f4f6fa" stroke="#c9ccd6" stroke-width="2"/><rect x="34" y="44" width="34" height="12" rx="3" fill="#2fae5a"/><path d="M76 42 l14 4 v8 l-14 4z" fill="#e8282f"/></g>`),
+  cotton: () => svg(`<path d="M50 88 v-24 M50 74 l-16 -14 M50 70 l18 -14" stroke="#7a5a3a" stroke-width="4" fill="none" stroke-linecap="round"/>${[[50,36,16],[30,52,14],[70,52,14]].map(([x,y,r])=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#d8dbe4" stroke-width="2"/><circle cx="${x-r*.5}" cy="${y+r*.2}" r="${r*.6}" fill="#fff"/><circle cx="${x+r*.5}" cy="${y+r*.2}" r="${r*.6}" fill="#fff"/></g>`).join('')}`),
+  handArrow: () => svg(`${FEI('boy',12,10,72,82)}<path d="M96 48 H66" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/><path d="M68 38 L54 48 L68 58z" fill="#2f6fd6"/>`),
+  milkCan: () => svg(`<rect x="22" y="22" width="56" height="62" rx="4" fill="#4fa3ee" stroke="#2a2440" stroke-width="2.5"/><ellipse cx="50" cy="22" rx="28" ry="8" fill="#e2e7f0" stroke="#2a2440" stroke-width="2.5"/><ellipse cx="50" cy="84" rx="28" ry="8" fill="#4fa3ee" stroke="#2a2440" stroke-width="2.5"/><rect x="24" y="42" width="52" height="22" rx="10" fill="#fff"/><text x="50" y="58" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#2f6fd6">MILK</text>`),
+  shapes15: () => WSV(`${[0,1,2].map(r=>[0,1,2,3,4].map(c=>{const x=16+c*48, y=14+r*48, cols=['#e8424f','#4fa3ee','#2fae5a','#ffc21f','#9a6cf0'], col=cols[(r*5+c)%5]; return c%3===0?`<rect x="${x}" y="${y}" width="32" height="32" rx="4" fill="${col}"/>`:c%3===1?`<circle cx="${x+16}" cy="${y+16}" r="16" fill="${col}"/>`:`<polygon points="${x+16},${y} ${x+32},${y+32} ${x},${y+32}" fill="${col}"/>`;}).join('')).join('')}`, '0 0 256 156'),
+  ballsABCD: () => WSV(`${[['A',42,34],['B',114,25],['C',172,20],['D',220,16]].map(([l,cx,r])=>`${CD.E('soccer_ball',cx-r,80-r*2,r*2)}<text x="${cx}" y="102" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#2a2440">${l}</text>`).join('')}`, '0 6 250 104'),
+  shapeRow23: () => { const S=['c','c','c','c','s','s','s','t','c','s','s','c','c','t','c'];
+    return WSV(S.map((k,i)=>{const x=8+i*22; return k==='c'?`<circle cx="${x+8}" cy="24" r="8" fill="#fff" stroke="#2a2440" stroke-width="2"/>`:k==='s'?`<rect x="${x}" y="16" width="16" height="16" fill="#fff" stroke="#2a2440" stroke-width="2"/>`:`<polygon points="${x+8},15 ${x+16},32 ${x},32" fill="#fff" stroke="#2a2440" stroke-width="2"/>`;}).join(''), '0 6 346 38'); },
+  hands: (l, r) => { const H=(ox,n)=>{ const fingers=Array.from({length:5},(_,i)=>{ const up=i<n, x=ox+12+i*14, h=up?34:12; return `<rect x="${x}" y="${48-h}" width="10" height="${h+8}" rx="5" fill="#ffd2ad" stroke="#d89a70" stroke-width="2"/>`; }).join(''); return `${fingers}<rect x="${ox+10}" y="44" width="68" height="38" rx="14" fill="#ffd2ad" stroke="#d89a70" stroke-width="2"/><rect x="${ox+18}" y="78" width="52" height="16" rx="5" fill="#e8424f"/>`; };
+    return WSV(H(10,l)+H(116,r), '0 4 214 98'); },
+  bookCol: c => svg(`<rect x="20" y="12" width="60" height="76" rx="6" fill="${c}" stroke="#2a2440" stroke-width="3.5"/><rect x="28" y="12" width="8" height="76" fill="#000" opacity=".14"/><rect x="40" y="28" width="28" height="12" rx="3" fill="#fff" opacity=".85"/>`),
+  clap: () => svg(`<g fill="#ffd23f" stroke="#c88a10" stroke-width="2.5"><ellipse cx="42" cy="56" rx="16" ry="24" transform="rotate(-22 42 56)"/><ellipse cx="58" cy="56" rx="16" ry="24" transform="rotate(22 58 56)"/></g><g stroke="#ff8a2a" stroke-width="3.5" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="22"/><line x1="30" y1="18" x2="36" y2="26"/><line x1="70" y1="18" x2="64" y2="26"/></g>`),
+  cCalc: (s1, n1, s2, n2) => {
+    const sh = (k, x, n) => {
+      const f = k==='trap' ? `<polygon points="${x+12},12 ${x+68},12 ${x+80},72 ${x},72" fill="#4f81bd" stroke="#2a4a7a" stroke-width="2.5"/>`
+        : k==='rect' ? `<rect x="${x}" y="12" width="80" height="60" rx="10" fill="#f4b084" stroke="#b87044" stroke-width="2.5"/>`
+        : k==='circ' ? `<circle cx="${x+40}" cy="42" r="34" fill="#a9d08e" stroke="#5a8a3a" stroke-width="2.5"/>`
+        : k==='pent' ? `<polygon points="${x+40},6 ${x+78},32 ${x+64},74 ${x+16},74 ${x+2},32" fill="#ffc000" stroke="#b8860b" stroke-width="2.5"/>`
+        : `<polygon points="${x+16},14 ${x+80},14 ${x+64},70 ${x},70" fill="#a6a6a6" stroke="#5a5a5a" stroke-width="2.5"/>`;
+      return `${f}<text x="${x+40}" y="52" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="${k==='trap'||k==='para'?'#fff':'#2a2440'}">${n}</text>`;
+    };
+    return WSV(`${sh(s1,10,n1)}<text x="116" y="54" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="38" fill="#2a2440">+</text>${sh(s2,142,n2)}<text x="250" y="54" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="38" fill="#2a2440">= ?</text>`, '0 0 280 84');
+  },
+};
+
+/* ---------- VENUS Penyisihan 2026 · ENGLISH ---------- */
+const VP26_ENGLISH = [
+ { q:'This is a …', img: SOLO('t_shirt'), opts:['Pants','Dress','T-shirt','Jacket'], ans:2, ex:'It is a T-shirt (kaus).' },
+ { q:'I put my pants on my …', img: SOLO('leg'), opts:['Hand','Arm','Leg','Head'], ans:2, ex:'We wear pants on our legs (kaki).' },
+ { q:'This is my …', img: SOLO('nose'), opts:['Lip','Nose','Teeth','Chin'], ans:1, ex:'It is a nose (hidung).' },
+ { q:'We have … eyes.', img: SOLO('eyes'), opts:['One','Two','Three','Four'], ans:1, ex:'We have two eyes (dua mata).' },
+ { q:'The shape is …', img: SOLOSV(svg('<circle cx="50" cy="50" r="38" fill="url(#gGold)" stroke="#b8860b" stroke-width="2.5"/>')), opts:['Square','Triangle','Circle','Rectangle'], ans:2, ex:'It is round, so it is a circle (lingkaran).' },
+ { q:'It grows in a bunch. It is …', img: SOLO('grapes'), opts:['Cherry','Grapes','Pear','Apple'], ans:1, ex:'Grapes (anggur) grow in a bunch.' },
+ { q:'This vegetable has soft green leaves. It is …', img: SOLO('leafy_green'), opts:['Spinach','Lettuce','Cabbage','Kale'], ans:1, ex:'It is lettuce (selada).' },
+ { q:'It is purple and long. It is an …', img: SOLO('eggplant'), opts:['Onion','Cucumber','Eggplant','Carrot'], ans:2, ex:'An eggplant (terong) is purple and long.' },
+ { q:'We cook soup in this. It is a …', img: SOLOSV(VN26.pot()), opts:['Plate','Bowl','Pot','Cup'], ans:2, ex:'We cook soup in a pot (panci).' },
+ { q:'We wear it when riding a bike. It is a …', img: SOLOSV(VP26.helmet()), opts:['Cap','Helmet','Jacket','Mask'], ans:1, ex:'We wear a helmet (helm) to protect our head.' },
+ { q:'Each child gets … marbles.', img: SOLOSV(VP26.marbles4()), opts:['1','2','3','4'], digits:true, ans:0, ex:'4 marbles shared equally among 4 children = 1 marble each.' },
+ { q:'We study in this place. It is a …', img: SOLOSV(PV.teacher()), opts:['Market','Classroom','Hospital','Park'], ans:1, ex:'We study at school in a classroom (ruang kelas).' },
+ { q:'People buy food here. It is a …', img: SOLOSV(VP26.market()), opts:['School','Zoo','Market','Library'], ans:2, ex:'People buy food and vegetables at the market (pasar).' },
+ { q:'She helps sick people. She is a …', img: SOLOSV(DOCTOR()), opts:['Teacher','Doctor','Chef','Driver'], ans:1, ex:'A doctor (dokter) helps sick people.' },
+ { q:'He flies an airplane. He is a …', img: SOLOSV(PILOT()), opts:['Captain','Pilot','Sailor','Guard'], ans:1, ex:'A pilot flies an airplane.' },
+ { q:'The child is …', img: SOLOSV(VP26.brushTeeth()), opts:['Washing hands','Brushing teeth','Drinking milk','Eating'], ans:1, ex:'The child is brushing teeth (menggosok gigi).' },
+ { q:'Which word ends with <b>/t/</b>?', opts:['Dog','Sun','Hat','Pen'], ans:2, ex:'Hat ends with the /t/ sound.' },
+ { q:'The children are …', img: SOLOSV(VP26.workTogether()), opts:['Fighting','Running','Working together','Sleeping'], ans:2, ex:'They are building blocks and working together (bekerja sama).' },
+ { q:'The ball is … the boxes.', img: SOLOSV(VP26.ballBetween()), opts:['On','Under','Between','Behind'], ans:2, ex:'The ball is between (di antara) the two boxes.' },
+ { q:'The cat is … the chair.', img: SOLOSV(VP26.catBehind()), opts:['In front of','Under','Behind','On'], ans:2, ex:'The cat is behind (di belakang) the chair.' },
+ { q:'This drink is the healthiest. It is …', img: SOLOSV(AN.glass()), opts:['Soda','Juice','Milk','Water'], ans:3, ex:'Clean water (air putih) is the healthiest drink.' },
+ { q:'This food is cold and sweet. It is …', img: SOLO('soft_ice_cream'), opts:['Cake','Candy','Ice cream','Bread'], ans:2, ex:'Ice cream (es krim) is cold and sweet.' },
+ { q:'This gives light in the dark. It is a …', img: SOLOSV(VP26.flashlight()), opts:['Candle','Flashlight','Lamp','Phone'], ans:1, ex:'It is a flashlight (senter).' },
+ { q:'What should the child do?', img: SOLOSV(VP26.crosswalk()), opts:['Run fast','Look left and right','Close eyes','Sit down'], ans:1, ex:'Before crossing the road, always look left and right (lihat kiri dan kanan).' },
+ { q:'We use this to measure length. It is a …', img: SOLO('straight_ruler'), opts:['Pen','Ruler','Eraser','Brush'], ans:1, ex:'We use a ruler (penggaris) to measure length.' },
+];
+
+/* ---------- VENUS Penyisihan 2026 · SAINS ---------- */
+const VP26_SCIENCE = [
+ { q:'Gunting sebaiknya digunakan dengan …', img: SOLO('scissors'), opts:['Sembarangan','Hati-hati','Marah','Bermain'], ans:1, ex:'Gunting itu tajam, jadi harus digunakan dengan hati-hati.' },
+ { q:'Spidol digunakan guru untuk …', img: SOLOSV(VP26.marker()), opts:['Menghapus','Menulis di papan','Memotong kertas','Menyapu'], ans:1, ex:'Spidol digunakan untuk menulis di papan tulis.' },
+ { q:'Gelas kaca termasuk benda yang …', img: SOLOSV(AN.glass()), opts:['Tidak pecah','Mudah pecah','Lembut','Kenyal'], ans:1, ex:'Gelas kaca mudah pecah jika terjatuh.' },
+ { q:'Sapu digunakan untuk …', img: ROWS('broom',[3]), opts:['Minum air','Membersihkan lantai','Memasak','Makan'], ans:1, ex:'Sapu digunakan untuk membersihkan lantai.' },
+ { q:'Kapas termasuk benda yang …', img: SOLOSV(VP26.cotton()), opts:['Berat','Ringan','Keras','Licin'], ans:1, ex:'Kapas lembut dan sangat ringan.' },
+ { q:'Lemari kayu termasuk benda yang …', img: SOLOSV(SV.cupboard()), opts:['Berat','Ringan','Lembut','Basah'], ans:0, ex:'Lemari kayu berukuran besar dan berat.' },
+ { q:'Air turun dari langit disebut …', opts:['Panas','Hujan','Angin','Awan'], ans:1, ex:'Air yang turun dari langit disebut hujan.' },
+ { q:'Saat matahari bersinar terang, cuaca terasa …', img: SOLO('sun'), opts:['Dingin','Panas','Gelap','Basah'], ans:1, ex:'Sinar matahari yang terang membuat cuaca terasa panas.' },
+ { q:'Elang adalah hewan yang bisa …', img: SOLO('bird'), opts:['Berenang','Terbang','Melompat','Merayap'], ans:1, ex:'Elang adalah burung yang bisa terbang tinggi.' },
+ { q:'Kelinci bergerak dengan cara …', img: SOLO('rabbit'), opts:['Melompat','Terbang','Berenang','Merangkak'], ans:0, ex:'Kelinci bergerak dengan cara melompat.' },
+ { q:'Sepatu dipakai di …', img: OPS([GRP({pair:'running_shoe'},[1])]), opts:['Mata','Kaki','Rambut','Badan'], ans:1, ex:'Sepatu dipakai di kaki.' },
+ { q:'Adik suka minum …', img: SOLO('glass_of_milk'), opts:['Es','Susu','Kopi','Teh'], ans:1, ex:'Adik minum susu agar sehat dan kuat.' },
+ { q:'Saya punya …', img: SOLO('books'), opts:['Sepatu','Buku','Gelas','Batu'], ans:1, ex:'Gambar menunjukkan tumpukan buku.' },
+ { q:'Ini adalah … (yang ditunjuk panah)', img: SOLOSV(VP26.handArrow()), opts:['Hidung','Rambut','Kaki','Tangan'], ans:3, ex:'Panah menunjuk bagian tangan.' },
+ { q:'Saat ini sedang …', img: SOLO('cloud_with_rain'), opts:['Hujan','Bulan','Rumah','Awan'], ans:0, ex:'Tetes air turun dari awan berarti sedang hujan.' },
+ { q:'Ini adalah …', img: ROWS('tomato',[2]), opts:['Cabe','Tomat','Bayam','Sawi'], ans:1, ex:'Gambar menunjukkan buah tomat merah.' },
+ { q:'Kaki saya ada …', img: SOLO('foot'), opts:['Satu','Dua','Tiga','Sepuluh'], ans:1, ex:'Kita memiliki dua kaki.' },
+ { q:'Ini adalah buah …', img: ROWS('red_apple',[2]), opts:['Apel','Mangga','Durian','Jeruk'], ans:0, ex:'Gambar menunjukkan buah apel.' },
+ { q:'Ini adalah …', img: SOLO('tooth'), opts:['Telinga','Hidung','Mata','Gigi'], ans:3, ex:'Gambar menunjukkan gigi putih di dalam mulut.' },
+ { q:'Burung kakinya ada …', img: SOLO('bird'), opts:['Satu','Dua','Tiga','Empat'], ans:1, ex:'Burung memiliki dua kaki.' },
+ { q:'Hewan ini menghasilkan …', img: SOLO('chicken'), opts:['Madu','Telur','Buah','Bunga'], ans:1, ex:'Ayam menghasilkan telur.' },
+ { q:'Ini adalah …', img: SOLOSV(SV.board()), opts:['Papan tulis','Meja','Kursi','Kulkas'], ans:0, ex:'Gambar menunjukkan papan tulis.' },
+ { q:'Ikan hidup di …', img: ROWS('tropical_fish',[3]), opts:['Darat','Air','Udara','Pohon'], ans:1, ex:'Ikan hidup di air.' },
+ { q:'Ini adalah …', img: ROWS('pencil',[3]), opts:['Pensil','Buku','Penggaris','Tas sekolah'], ans:0, ex:'Gambar menunjukkan tiga pensil.' },
+ { q:'Hewan ini adalah …', img: SOLO('cat'), opts:['Anjing','Kucing','Bebek','Kambing'], ans:1, ex:'Gambar menunjukkan kucing.' },
+];
+
+/* ---------- VENUS Penyisihan 2026 · MATEMATIKA ---------- */
+const VP26_MATH = [
+ { q:'Kaleng susu berbentuk seperti …', img: SOLOSV(VP26.milkCan()), opts:['Bola','Kubus','Tabung','Kerucut'], ans:2, ex:'Kaleng susu berbentuk tabung.' },
+ { q:'Hitunglah jumlah benda di bawah ini!', img: SOLOSV(VP26.shapes15()), opts:['15','16','17','18'], digits:true, ans:0, ex:'3 baris × 5 benda = 15 benda.' },
+ { q:'Bilangan sebelum <b>31</b> adalah …', opts:['29','30','31','32'], digits:true, ans:1, ex:'Sebelum 31 adalah 30.' },
+ { q:'Hitunglah pengurangan di bawah ini!', img: OPS([GRP(null,[['tangerine','tangerine',{cross:'tangerine'},'tangerine','tangerine',{cross:'tangerine'},'tangerine','tangerine',{cross:'tangerine'}],['tangerine',{cross:'tangerine'},'tangerine',{cross:'tangerine'},'tangerine',{cross:'tangerine'}]])]), opts:['15 − 6 = 9','15 − 6 = 7','15 − 5 = 10','15 − 2 = 13'], ans:0, ex:'Total 15 jeruk, dicoret 6, sisanya 9. Jadi 15 − 6 = 9.' },
+ { q:'Perhatikan gambar ! Hitunglah jumlah benda di bawah ini!', img: OPS([GRP({sv:PV.bottle()},[5]), '+', GRP('soap',[3,3]), '+', GRP('toothbrush',[5,5])]), opts:['14','21','11','18'], digits:true, ans:1, ex:'5 + 6 + 10 = 21 benda.' },
+ { q:'Perhatikan gambar ! Benda yang paling <b>besar</b> adalah bola …', img: SOLOSV(VP26.ballsABCD()), opts:['A','B','C','D'], ans:0, ex:'Bola A adalah yang paling besar.' },
+ { q:'Lengkapi urutan berikut!', img: EQN({sv:A24.pill(31)}, {sv:A24.pill(32)}, {sv:A24.pill('…')}, {sv:A24.pill(34)}), opts:['30','31','33','35'], digits:true, ans:2, ex:'31, 32, 33, 34.' },
+ { q:'Bilangan sebelum <b>17</b> adalah …', opts:['15','16','17','18'], digits:true, ans:1, ex:'Sebelum 17 adalah 16.' },
+ { q:'Hasil dari <b>7 + 5 + 8</b> = …', opts:['10','11','12','20'], digits:true, ans:3, ex:'7 + 5 = 12, lalu 12 + 8 = 20.' },
+ { q:'Bilangan antara <b>24 dan 26</b> adalah …', opts:['23','24','25','26'], digits:true, ans:2, ex:'24, 25, 26.' },
+ { q:'Jumlah pensil ada …', img: OPS([GRP('pencil',[9,6]), '+', GRP('pencil',[7])]), opts:['16','15','22','23'], digits:true, ans:2, ex:'15 pensil + 7 pensil = 22 pensil.' },
+ { q:'Bilangan yang dibaca “<b>delapan belas</b>” adalah …', opts:['81','18','108','8'], digits:true, ans:1, ex:'Delapan belas ditulis 18.' },
+ { q:'Urutan bilangan dari <b>kecil ke besar</b> yang benar adalah …', opts:['14, 19, 16, 20','16, 14, 19, 20','14, 15, 16, 17','20, 19, 16, 14'], ans:2, ex:'14, 15, 16, 17 urut dari kecil ke besar.' },
+ { q:'Hasil dari <b>15 − 9 + 4</b> adalah …', opts:['9','10','11','12'], digits:true, ans:1, ex:'15 − 9 = 6, lalu 6 + 4 = 10.' },
+ { q:'Bilangan sebelum <b>1</b> adalah …', opts:['0','2','10','Tidak ada'], ans:0, ex:'Sebelum 1 adalah 0.' },
+ { q:'Benda di bawah ini berbentuk …', img: SOLO('soccer_ball'), opts:['Kubus','Bola','Balok','Persegi'], ans:1, ex:'Bola sepak berbentuk bola.' },
+ { q:'Hasil dari <b>14 + 5 − 8</b> = …', opts:['10','11','12','13'], digits:true, ans:1, ex:'14 + 5 = 19, lalu 19 − 8 = 11.' },
+ { q:'Lambang bilangan “<b>lima belas</b>” adalah …', opts:['12','11','13','15'], digits:true, ans:3, ex:'Lima belas = 15.' },
+ { q:'Bilangan sebelum <b>15</b> adalah …', opts:['12','15','14','16'], digits:true, ans:2, ex:'Sebelum 15 adalah 14.' },
+ { q:'Lengkapilah bilangan di bawah ini!', img: EQN({sv:A24.pill('…')}, {sv:A24.pill(17)}, {sv:A24.pill(18)}, {sv:A24.pill('…')}, {sv:A24.pill(20)}), opts:['17 dan 20','16 dan 19','19 dan 20','18 dan 20'], ans:1, ex:'16, 17, 18, 19, 20.' },
+ { q:'Urutkan dari bilangan yang <b>terkecil</b>!', img: EQN({sv:A24.hex(14)}, {sv:A24.hex(13)}, {sv:A24.hex(12)}, {sv:A24.hex(15)}), opts:['12,13,14,15','13,14,12,11','14,13,12,11','11,12,13,14'], ans:0, ex:'Dari terkecil: 12, 13, 14, 15.' },
+ { q:'Lengkapilah !', img: EQN({sv:A24.pill(13)}, {sv:A24.pill('…')}, {sv:A24.pill('…')}, {sv:A24.pill(16)}, {sv:A24.pill(17)}), opts:['9,17','14,15','15,17','13,14'], ans:1, ex:'13, 14, 15, 16, 17.' },
+ { q:'Banyaknya <b>persegi</b> ada …', img: SOLOSV(VP26.shapeRow23()), opts:['12','3','7','5'], digits:true, ans:3, ex:'Hitung bentuk kotaknya (persegi): 3 + 2 = 5 persegi.' },
+ { q:'Hasil dari <b>9 + 9</b> adalah …', opts:['13','17','18','15'], digits:true, ans:2, ex:'9 + 9 = 18.' },
+ { q:'Hasil dari <b>10 + 4 + 3</b> adalah …', opts:['14','17','19','16'], digits:true, ans:1, ex:'10 + 4 = 14, lalu 14 + 3 = 17.' },
+];
+
+/* ---------- VENUS Penyisihan 2026 · CODING ---------- */
+const VP26_CODING = [
+ { q:'Berapa jari?', img: SOLOSV(VP26.hands(5,5)), opts:['7','8','9','10'], digits:true, ans:3, ex:'5 jari + 5 jari = 10 jari.' },
+ { q:'Lanjutkan pola bola berikut!', img: STACK(OPS([GRP('soccer_ball',[3]), '→', GRP('soccer_ball',[5])]), OPS(['→', GRP('soccer_ball',[7]), '→', '□'])), opts:[V(ROWS('soccer_ball',[4,4])), V(ROWS('soccer_ball',[5,4])), V(ROWS('soccer_ball',[3,3])), V(ROWS('soccer_ball',[4]))], ans:1, ex:'Polanya bertambah 2: 3 → 5 → 7 → 9 bola.' },
+ { q:'Berapa jari?', img: SOLOSV(VP26.hands(2,5)), opts:['7','8','9','10'], digits:true, ans:0, ex:'2 jari + 5 jari = 7 jari.' },
+ { q:'Berapa jari?', img: SOLOSV(VP26.hands(4,5)), opts:['7','8','9','10'], digits:true, ans:2, ex:'4 jari + 5 jari = 9 jari.' },
+ { q:'Monyet makan apa?', img: SOLO('monkey'), opts:[V(SOLO('deciduous_tree')), V(ROWS('fish',[3])), V(SOLO('banana')), V(SOLO('worm'))], ans:2, ex:'Monyet suka makan pisang.' },
+ { q:'Lumba-lumba makan apa?', img: SOLO('dolphin'), opts:[V(SOLO('banana')), V(ROWS('fish',[3])), V(SOLO('deciduous_tree')), V(SOLO('worm'))], ans:1, ex:'Lumba-lumba makan ikan.' },
+ { q:'Burung makan apa?', img: SOLO('bird'), opts:[V(SOLO('worm')), V(SOLO('deciduous_tree')), V(SOLO('banana')), V(ROWS('fish',[3]))], ans:0, ex:'Burung makan ulat/cacing.' },
+ { q:'Lanjutkan pola ini!', img: CD.line('red_apple','banana','red_apple','banana','?'), opts:[V(SOLO('banana')), V(SOLO('red_apple')), V(SOLO('grapes')), V(SOLO('strawberry'))], ans:1, ex:'Polanya apel, pisang, apel, pisang, … berikutnya apel.' },
+ { q:'Lanjutkan pola ini!', img: CD.line({sv:VN26.sq('#2fae3a')},{sv:VN26.sq('#ffd21f')},{sv:VN26.sq('#2fae3a')},{sv:VN26.sq('#ffd21f')},'?'), opts:[V(VN26.sq('#ffd21f')), V(VN26.sq('#2fae3a')), V(VN26.sq('#e8282f')), V(VN26.sq('#2f7fe0'))], ans:1, ex:'Polanya hijau, kuning, hijau, kuning, … berikutnya hijau.' },
+ { q:'Lanjutkan pola ini!', img: CD.line('pencil',{sv:VP26.bookCol('#4fa3ee')},'pencil',{sv:VP26.bookCol('#4fa3ee')},'?'), opts:[V(VP26.bookCol('#4fa3ee')), V(SOLO('pencil')), V(VP26.bookCol('#e8282f')), V(VP26.bookCol('#2fae3a'))], ans:1, ex:'Polanya pensil, buku biru, pensil, buku biru, … berikutnya pensil.' },
+ { q:'Lanjutkan pola ini!', img: CD.line('pizza','hamburger','pizza','hamburger','?'), opts:[V(SOLO('hamburger')), V(SOLO('pizza')), V(SOLO('candy')), V(SOLO('hot_dog'))], ans:1, ex:'Polanya pizza, burger, pizza, burger, … berikutnya pizza.' },
+ { q:'Lengkapi angka yang kosong!', img: EQN({sv:A24.pill(5)}, {sv:A24.pill(6)}, {sv:A24.pill(7)}, {sv:A24.pill('…')}, {sv:A24.pill(9)}, {sv:A24.pill(10)}), opts:['8','9','10','11'], digits:true, ans:0, ex:'Urutan angka: 5, 6, 7, 8, 9, 10.' },
+ { q:'Lengkapilah pola gambar berikut!', img: CD.line('star','frog','automobile','butterfly','star','frog','automobile','?'), opts:[V(SOLO('star')), V(SOLO('frog')), V(SOLO('automobile')), V(SOLO('butterfly'))], ans:3, ex:'Polanya bintang, katak, mobil, kupu-kupu — berikutnya kupu-kupu.' },
+ { q:'Lengkapilah pola gambar berikut!', img: CD.line('sun','cloud_with_rain','rainbow','star','sun','cloud_with_rain','rainbow','star','?'), opts:[V(SOLO('rainbow')), V(SOLO('star')), V(SOLO('sun')), V(SOLO('cloud_with_rain'))], ans:2, ex:'Polanya matahari, awan, pelangi, bintang — berikutnya kembali matahari.' },
+ { q:'Mencari gambar yang berbeda! Yang berbeda adalah …', img: CD.line('dog_face','dog_face','dog_face','cat_face'), opts:[V(SOLO('dog_face')), V(SOLO('cat_face')), 'Tidak ada', 'Semua sama'], ans:1, ex:'Tiga gambar anjing dan satu kucing. Yang berbeda adalah kucing.' },
+ { q:'Lengkapilah angka yang kosong!', img: EQN({sv:A24.pill(16)}, {sv:A24.pill(18)}, {sv:A24.pill(20)}, {sv:A24.pill('…')}, {sv:A24.pill(24)}, {sv:A24.pill(26)}), opts:['17','18','22','20'], digits:true, ans:2, ex:'Melompat 2: 16, 18, 20, 22, 24, 26.' },
+ { q:'Manakah yang termasuk <b>buah</b>?', img: CD.line('red_apple','automobile','banana',{sv:PV.bus()}), opts:[V(CD.line('red_apple','banana')), V(CD.line('automobile',{sv:PV.bus()})), V(CD.line('red_apple','automobile')), V(CD.line('banana',{sv:PV.bus()}))], ans:0, ex:'Apel dan pisang adalah buah-buahan.' },
+ { q:'Lengkapi Pola! (2) → (4) → (6) → (…)', img: STACK(OPS([GRP('tropical_fish',[2]), '→', GRP('tropical_fish',[4])]), OPS(['→', GRP('tropical_fish',[6]), '→', '□'])), opts:[V(ROWS('tropical_fish',[3,3])), V(ROWS('tropical_fish',[4,4])), V(ROWS('tropical_fish',[2,2])), V(ROWS('tropical_fish',[3]))], ans:1, ex:'Polanya bertambah 2: 2 → 4 → 6 → 8 ikan.' },
+ { q:'Lanjutkan pola warna berikut!', img: CD.line({c:C26.green},{c:C26.blue},{c:C26.yellow},{c:C26.green},{c:C26.blue},{c:C26.yellow},'?'), opts:[V(CD.ball(C26.red)), V(CD.ball(C26.yellow)), V(CD.ball(C26.green)), V(CD.ball(C26.blue))], ans:2, ex:'Polanya hijau, biru, kuning, hijau, biru, kuning, … berikutnya hijau.' },
+ { q:'Perintah diulang. Berapa kali tepuk tangan?', img: EQN({sv:VP26.clap()}, '+', {sv:VP26.clap()}, '+', {sv:VP26.clap()}, '= ?'), opts:['Tepuk 1 kali','Tepuk 2 kali','Tepuk 3 kali','Tepuk 4 kali'], ans:2, ex:'Ada 3 gambar tepuk tangan, berarti tepuk 3 kali.' },
+ { q:'Coding Berhitung: Berapa hasilnya?', img: SOLOSV(VP26.cCalc('trap',5,'circ',3)), opts:['7','8','9','10'], digits:true, ans:1, ex:'Trapesium biru (5) + lingkaran hijau (3) = 8.', ...ISIAN(1) },
+ { q:'Coding Berhitung: Berapa hasilnya?', img: SOLOSV(VP26.cCalc('rect',7,'pent',6)), opts:['12','13','14','15'], digits:true, ans:1, ex:'Persegi panjang (7) + segilima kuning (6) = 13.', ...ISIAN(2) },
+ { q:'Coding Berhitung: Berapa hasilnya?', img: SOLOSV(VP26.cCalc('circ',3,'para',4)), opts:['6','7','8','9'], digits:true, ans:1, ex:'Lingkaran hijau (3) + jajar genjang abu (4) = 7.', ...ISIAN(3) },
+ { q:'Coding Berhitung: Berapa hasilnya?', img: SOLOSV(VP26.cCalc('rect',7,'trap',5)), opts:['11','12','13','14'], digits:true, ans:1, ex:'Persegi panjang (7) + trapesium biru (5) = 12.', ...ISIAN(4) },
+ { q:'Coding Berhitung: Berapa hasilnya?', img: SOLOSV(VP26.cCalc('pent',6,'circ',3)), opts:['8','9','10','11'], digits:true, ans:1, ex:'Segilima kuning (6) + lingkaran hijau (3) = 9.', ...ISIAN(5) },
+];
+
 const CATS = {
   english:{ key:'english', group:'akmii', label:'ENGLISH', icon:'input_latin_letters', accent:'#4fa3ee', tint:'#e3f2ff', bank:ENGLISH },
   science:{ key:'science', group:'akmii', label:'SCIENCE', icon:'microscope', accent:'#8a6cf0', tint:'#efeaff', bank:SCIENCE },
@@ -3270,6 +3422,10 @@ const CATS = {
   vn_science:{ key:'vn_science', group:'venusnas26', label:'SCIENCE', icon:'herb', accent:'#2fae7a', tint:'#def6ea', bank:VN26_SCIENCE },
   vn_math:{ key:'vn_math', group:'venusnas26', label:'MATH', icon:'input_numbers', accent:'#e0569a', tint:'#fde6f1', bank:VN26_MATH },
   vn_coding:{ key:'vn_coding', group:'venusnas26', label:'CODING', icon:'robot', accent:'#2f7fe0', tint:'#e1efff', bank:VN26_CODING },
+  vp26_english:{ key:'vp26_english', group:'venusp26', label:'ENGLISH', icon:'open_book', accent:'#4fa3ee', tint:'#e3f2ff', bank:VP26_ENGLISH },
+  vp26_science:{ key:'vp26_science', group:'venusp26', label:'SCIENCE', icon:'test_tube', accent:'#2fae7a', tint:'#def6ea', bank:VP26_SCIENCE },
+  vp26_math:{ key:'vp26_math', group:'venusp26', label:'MATH', icon:'abacus', accent:'#f08a3c', tint:'#ffeedd', bank:VP26_MATH },
+  vp26_coding:{ key:'vp26_coding', group:'venusp26', label:'CODING', icon:'robot', accent:'#7a5cf0', tint:'#eee8ff', bank:VP26_CODING },
 };
 const GROUPS = {
   akmii:{ id:'akmii', label:'AKMII 2026', icon:'trophy', keys:['english','science','math'], note:'Kompetisi ke-III · TK' },
@@ -3289,6 +3445,7 @@ const GROUPS = {
   orionnas25:{ id:'orionnas25', label:'ORION Nasional 2025', short:'ORION Nas. 2025', icon:'crown', keys:['on_english','on_science','on_math'], note:'Babak Final 2025 · TK' },
   venusp24:{ id:'venusp24', label:'VENUS Penyisihan 2024', short:'VENUS Peny. 2024', icon:'glowing_star', keys:['vp_english','vp_science','vp_math'], note:'Kompetisi ke-II 2024 · TK' },
   venusprov24:{ id:'venusprov24', label:'VENUS Provinsi 2024', short:'VENUS Prov. 2024', icon:'trophy', keys:['vv_english','vv_science','vv_math'], note:'Final Provinsi NTB 2024 · TK' },
+  venusp26:{ id:'venusp26', label:'VENUS Penyisihan 2026', short:'VENUS Peny. 2026', icon:'sparkles', keys:['vp26_english','vp26_science','vp26_math','vp26_coding'], note:'Babak Penyisihan · Kompetisi ke-IV 2026 · TK' },
   venusprov26:{ id:'venusprov26', label:'VENUS Provinsi 2026', short:'VENUS Prov. 2026', icon:'trophy', keys:['vw_english','vw_science','vw_math','vw_coding'], note:'Final Provinsi · Kompetisi ke-IV 2026 · TK' },
   venusnas26:{ id:'venusnas26', label:'VENUS Nasional 2026', short:'VENUS Nas. 2026', icon:'crown', keys:['vn_english','vn_science','vn_math','vn_coding'], note:'Final Nasional · Kompetisi ke-IV 2026 · TK' },
   venus23:{ id:'venus23', label:'VENUS 2023', icon:'sparkles', keys:['v23_english','v23_science','v23_math'], note:'Kompetisi 2023 · TK' },
@@ -3300,7 +3457,7 @@ const FAMILIES = [
   { id:'f_ka', label:'Kompetisi Akademik', icon:'books', subs:[['kap25','Penyisihan 2025'],['kaf25','Provinsi 2025']] },
   { id:'f_oplas', label:'OPLAS', icon:'gem_stone', subs:[['oplas25','2025']] },
   { id:'f_orion', label:'ORION', icon:'sparkles', subs:[['orion24','Penyisihan 2024'],['orion25','Penyisihan Session 1 2025'],['orion25s2','Penyisihan Session 2 2025'],['orionnas25','Nasional 2025'],['orionprov26','Provinsi 2026']] },
-  { id:'f_venus', label:'VENUS', icon:'star', subs:[['venus23','2023'],['venusp24','Penyisihan 2024'],['venusprov24','Provinsi 2024'],['venusprov26','Provinsi 2026'],['venusnas26','Nasional 2026']] },
+  { id:'f_venus', label:'VENUS', icon:'star', subs:[['venus23','2023'],['venusp24','Penyisihan 2024'],['venusprov24','Provinsi 2024'],['venusp26','Penyisihan 2026'],['venusprov26','Provinsi 2026'],['venusnas26','Nasional 2026']] },
 ];
 const famOf = g => FAMILIES.find(F => F.subs.some(s => s[0]===g)) || FAMILIES[0];
 const ORDER = Object.keys(CATS);
