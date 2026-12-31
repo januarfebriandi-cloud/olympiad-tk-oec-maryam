@@ -767,6 +767,19 @@ svg.pz{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-.12em}
 .kbd-hint{font-size:.72em;color:var(--ink2);font-weight:700;opacity:.75}
 @media (hover: none), (max-width: 900px){ .kbd-hint{display:none} }
 
+/* Prominent Resume Banner on Home */
+.resume-banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:20px;background:linear-gradient(135deg,#fff8e1,#ffebb3);border:2px solid rgba(242,168,29,.45);box-shadow:var(--shadow-sm)}
+.resume-banner .rb-ico{width:42px;height:42px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;box-shadow:var(--shadow-sm)}
+.resume-banner .rb-ico img{width:28px;height:28px}
+.resume-banner .rb-txt{flex:1;min-width:180px;line-height:1.25}
+.resume-banner .rb-txt b{display:block;font-family:var(--display);font-size:1.05em;color:#5a3a00}
+.resume-banner .rb-txt small{font-weight:800;font-size:.78em;color:#8a5a00}
+.resume-banner .bigbtn{min-height:46px;padding:0 20px;font-size:.98em;--accent:#f2a81d;color:#4a3000;flex:none}
+.modal .rm-card{width:100%;background:var(--sun-soft);border:1.5px solid rgba(242,168,29,.35);border-radius:20px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-align:left}
+.modal .rm-card img{width:42px;height:42px;flex:none}
+.modal .rm-card b{display:block;font-family:var(--display);font-size:1.08em;color:var(--ink)}
+.modal .rm-card small{font-weight:800;font-size:.82em;color:var(--ink2)}
+
 </style>
 </head>
 <body>
@@ -3672,7 +3685,7 @@ function upsertHist(cat, s){
 /* leave the quiz but keep the lesson open — recorded in Riwayat as "belum selesai" */
 function saveForLater(){
   const cat = UI.cat, s = S.sessions[cat]; if (!s || s.finished) return;
-  qFlush(); pauseTimer(s); closeSeg(s); upsertHist(cat, s); save();
+  qFlush(); pauseTimer(s); closeSeg(s); upsertHist(cat, s); S.activeQuiz = null; save();
   UI.modal = null; go('home');
   const n = answeredN(s), tot = NQ(cat);
   showToast(`<span style="font-size:1.6em"><svg class="pz" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg></span><div class="tt">Tersimpan! ${n}/${tot} soal ${esc(catName(cat))}<small>${n ? `Tercatat di Riwayat · lanjut dari soal ${Math.min(tot,(s.cur||0)+1)}` : 'Buka lagi kapan saja untuk melanjutkan'}</small></div>`, 'saved', 3200);
@@ -4342,13 +4355,13 @@ function header(){
 
 function go(screen, cat){
   const prev = UI.cat ? S.sessions[UI.cat] : null;
-  if (UI.screen==='quiz' && screen!=='quiz' && prev){ qFlush(); pauseTimer(prev); closeSeg(prev); upsertHist(UI.cat, prev); save(); }
+  if (UI.screen==='quiz' && screen!=='quiz' && prev){ qFlush(); pauseTimer(prev); closeSeg(prev); upsertHist(UI.cat, prev); S.activeQuiz = null; save(); }
   if (cat !== undefined) UI.cat = cat;
   if (screen==='home' && UI.cat){ UI.group = CATS[UI.cat].group; UI.cat = null; }
   if (screen!=='review' && screen!=='hdetail') UI.rvHist = null;
   UI.screen = screen; UI.drawer = false;
   clearTimeout(toastTimer); const tt = document.querySelector('.toast'); if (tt) tt.remove();
-  if (screen==='quiz'){ const s = S.sessions[UI.cat]; resumeTimer(s); openSeg(s); save(); }
+  if (screen==='quiz'){ const s = S.sessions[UI.cat]; resumeTimer(s); openSeg(s); S.activeQuiz = UI.cat; save(); }
   render();
 }
 /* live clock on the quiz screen; also checkpoints active time every 10 s so a closed tab loses little */
@@ -4359,11 +4372,27 @@ setInterval(() => {
   if (el) el.textContent = fmtDur(elapsed(s));
   if (++tickN % 10 === 0 && s && s.resumeAt){ qFlush(); pauseTimer(s); resumeTimer(s); qStart(); save(); }
 }, 1000);
+function flushOnExit(){
+  if (!UI.cat) return;
+  const s = S.sessions[UI.cat];
+  if (!s) return;
+  qFlush(); pauseTimer(s);
+  if (UI.screen==='quiz' && !s.finished){ s.touched = Date.now(); S.activeQuiz = UI.cat; closeSeg(s); upsertHist(UI.cat, s); }
+  save();
+}
 document.addEventListener('visibilitychange', () => {
   if (!UI.cat) return; const s = S.sessions[UI.cat];
-  if (document.hidden){ qFlush(); pauseTimer(s); closeSeg(s); upsertHist(UI.cat, s); save(); } else if (UI.screen==='quiz'){ resumeTimer(s); openSeg(s); qStart(); save(); }
+  if (document.hidden){ flushOnExit(); } else if (UI.screen==='quiz'){ resumeTimer(s); openSeg(s); qStart(); save(); }
 });
-window.addEventListener('pagehide', () => { if (UI.cat){ const s = S.sessions[UI.cat]; qFlush(); pauseTimer(s); if (UI.screen==='quiz'){ closeSeg(s); upsertHist(UI.cat, s); } save(); } });
+document.addEventListener('freeze', flushOnExit);
+window.addEventListener('pagehide', flushOnExit);
+window.addEventListener('beforeunload', e => {
+  if (UI.screen==='quiz' && UI.cat){
+    const s = S.sessions[UI.cat];
+    flushOnExit();
+    if (s && s.started && !s.finished){ e.preventDefault(); e.returnValue = ''; }
+  }
+});
 
 function render(){
   qFlush();
@@ -4397,7 +4426,7 @@ function homeHTML(){
     const c = CATS[k], s = S.sessions[k];
     let stat = 'Not started yet', btn = 'Start', pct = 0;
     if (s && s.finished){ const e = evaluate(k,s); stat = `Finished · Score ${e.score}% · ⏱ ${fmtDur(s.activeMs)}`; btn = 'See Results'; pct = 100; }
-    else if (s && s.started){ const n = Object.keys(s.answers).length; stat = `${n} of ${NQ(k)} answered · ⏱ ${fmtDur(elapsed(s))}`; btn = 'Continue'; pct = n/NQ(k)*100; }
+    else if (s && s.started){ const n = Object.keys(s.answers).length; stat = `${n} of ${NQ(k)} answered · ⏱ ${fmtDur(elapsed(s))}`; btn = '▶ Lanjutkan'; pct = n/NQ(k)*100; }
     const runs = lastRuns(k), b = bestOf(k), last = runs[runs.length-1];
     const times = runs.length ? `<div class="pstat">Last ${last.score}% · ${fmtDur(last.durationMs)} · ${runs.length}× tried</div><span class="best">${ico('trophy')}Best ${b.score}% · ${fmtDur(b.durationMs||0)}</span>` : '<div class="pstat"></div>';
     return `<div class="cat" style="--accent:${c.accent};--tint:${c.tint}">
@@ -4406,6 +4435,11 @@ function homeHTML(){
       <button class="bigbtn" data-start="${k}">${btn}</button></div>`;
   }).join('');
   const open = ORDER.map(k => ({k, s:S.sessions[k]})).filter(x => x.s && x.s.started && !x.s.finished).sort((a,b)=>b.s.touched-a.s.touched)[0];
+  const resumeBanner = open ? (() => {
+    const oc = CATS[open.k], n = Object.keys(open.s.answers||{}).length, tot = NQ(open.k);
+    const posTxt = isPaper(open.s) ? `Mode Kertas · Hal ${(open.s.pPage||0)+1}` : `Soal ${Math.min(tot,(open.s.cur||0)+1)}/${tot}`;
+    return `<div class="resume-banner"><div class="rb-ico">${ico(oc.icon)}</div><div class="rb-txt"><b>Ada latihan belum selesai: ${esc(catName(open.k))}</b><small>${n} dari ${tot} soal dijawab · ${posTxt} · ⏱ ${fmtDur(elapsed(open.s))}</small></div><button class="bigbtn" id="resumeTop">▶ Lanjutkan</button></div>`;
+  })() : '';
   const doneCats = ORDER.filter(catDone).length, totCats = ORDER.length, st = streak();
   const famTabs = FAMILIES.map(F => {
     const p = famProgress(F), badge = p.d ? `<span class="tbadge${p.d===p.tot?' all':''}">${p.d===p.tot?'✓':`${p.d}/${p.tot}`}</span>` : '';
@@ -4416,7 +4450,7 @@ function homeHTML(){
     return `<button role="tab" class="stab ${g===UI.group?'on':''}" data-group="${g}" aria-selected="${g===UI.group}">${l}${badge}</button>`;
   }).join('')}</div>` : '';
   return `<section class="screen home">
-    <div class="home-main"><div class="home-title"><div class="tabs" role="tablist" aria-label="Kompetisi">${famTabs}</div>${subTabs}<p>Hi Maryam! Pick a lesson to practise. <span class="gnote">${G.label} · ${G.note}</span></p></div><div class="cats${G.keys.length===4?' four':''}">${cards}</div></div>
+    <div class="home-main"><div class="home-title"><div class="tabs" role="tablist" aria-label="Kompetisi">${famTabs}</div>${subTabs}<p>Hi Maryam! Pick a lesson to practise. <span class="gnote">${G.label} · ${G.note}</span></p></div>${resumeBanner}<div class="cats${G.keys.length===4?' four':''}">${cards}</div></div>
     <aside class="side">
       <div class="panel mastery">
         <div class="mhead"><span>Progres Olimpiade</span><b>${Math.round(doneCats/totCats*100)}%</b></div>
@@ -4427,7 +4461,7 @@ function homeHTML(){
       <div class="panel stat">${doll('rare')}<div><div class="big">${totalDolls()}</div><div class="lbl">Puffi dolls</div></div></div>
       <button class="bigbtn" style="--accent:var(--rose)" id="toColl">My Puffi Collection</button>
       <button class="bigbtn gold" id="toHist2">${ico('alarm_clock').replace('<img','<img style="width:26px"')} Riwayat Belajar${S.history.length?` · ${S.history.length}`:''}</button>
-      <button class="bigbtn ghost" id="contLast" ${open?'':'disabled'}>${open ? 'Continue ' + catName(open.k) : 'No unfinished lesson'}</button>
+      <button class="bigbtn ${open?'gold':'ghost'}" id="contLast" ${open?'':'disabled'}>${open ? '▶ Lanjutkan ' + catName(open.k) : 'No unfinished lesson'}</button>
       <div class="note">Every correct answer earns 1 diamond and a surprise Puffi doll. Progress is saved on this tablet's browser.${storageOK?'':' <b>Saving is blocked in this browser, so progress resets when the page closes.</b>'}</div>
     </aside></section>`;
 }
@@ -4536,6 +4570,7 @@ function finishSession(){
   qFlush(); pauseTimer(s); closeSeg(s);
   if (isPaper(s)) paperRewards(s, cat);
   s.finished = true; s.finishedAt = Date.now();
+  S.activeQuiz = null;
   upsertHist(cat, s);
   save(); UI.modal = null;
   const e = evaluate(cat, s);
@@ -4636,7 +4671,19 @@ function renderLayer(){
       <div class="numgrid">${Array.from({length:NQ(UI.cat)},(_,i)=>`<button data-jump="${i}" class="${s.answers[i]!==undefined?'ans':''} ${i===UI.idx?'cur':''}">${i+1}</button>`).join('')}</div>
       <button class="bigbtn" id="dclose" style="margin-top:auto">Close</button></aside>`;
   }
-  if (UI.modal==='delHist'){
+  if (UI.modal==='resumeQuiz'){
+    const rk = S.activeQuiz, rs = rk ? S.sessions[rk] : null, rc = rk ? CATS[rk] : null;
+    if (rs && rc && rs.started && !rs.finished){
+      const n = Object.keys(rs.answers||{}).length, tot = NQ(rk);
+      const posTxt = isPaper(rs) ? `Mode Kertas · Halaman ${(rs.pPage||0)+1}` : `Soal ${Math.min(tot,(rs.cur||0)+1)} dari ${tot}`;
+      h += `<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" style="--accent:${rc.accent}">
+        <h3>Lanjutkan Latihan Terakhir?</h3>
+        <p>Progres Maryam tersimpan otomatis! Tidak perlu mengulang dari awal.</p>
+        <div class="rm-card">${ico(rc.icon)}<div><b>${esc(catName(rk))}</b><small>${n}/${tot} soal dijawab · ${posTxt} · ⏱ ${fmtDur(elapsed(rs))}</small></div></div>
+        <div class="row"><button class="bigbtn ghost" id="mDismissResume">Ke Beranda</button><button class="bigbtn gold" id="mResumeNow">▶ Lanjutkan Sekarang</button></div>
+      </div></div>`;
+    } else { UI.modal = null; }
+  } else if (UI.modal==='delHist'){
     const hh = findHist(UI.hsel);
     h += `<div class="modal-bg"><div class="modal" role="dialog" aria-modal="true" style="--accent:var(--bad)"><h3>Hapus percobaan ini?</h3><p>${hh ? `${esc(catName(hh.cat))} · ${fmtDateMid(hh.at)} · skor ${hh.score}%` : ''}<br>Riwayat yang dihapus tidak bisa dikembalikan. Diamond dan boneka tetap tersimpan.</p><div class="row"><button class="bigbtn ghost" id="mStay">Batal</button><button class="bigbtn" id="mDel">Hapus</button></div></div></div>`;
   } else if (UI.modal){
@@ -4652,8 +4699,10 @@ function renderLayer(){
   const on = (id, f) => { const e = document.getElementById(id); if (e) e.onclick = f; };
   on('dbg', () => { UI.drawer=false; renderLayer(); }); on('dclose', () => { UI.drawer=false; renderLayer(); });
   on('mStay', () => { UI.modal=null; renderLayer(); }); on('mFinish', finishSession); on('mLater', saveForLater);
+  on('mResumeNow', () => { const rk = S.activeQuiz; UI.modal = null; if (rk && CATS[rk]) startCat(rk); else renderLayer(); });
+  on('mDismissResume', () => { S.activeQuiz = null; save(); UI.modal = null; renderLayer(); });
   const mbg = L.querySelector('.modal-bg');
-  if (mbg) mbg.onclick = e => { if (e.target === mbg){ UI.modal=null; renderLayer(); } };
+  if (mbg) mbg.onclick = e => { if (e.target === mbg){ if (UI.modal==='resumeQuiz'){ S.activeQuiz = null; save(); } UI.modal=null; renderLayer(); } };
   on('mDel', () => {
     const hh = findHist(UI.hsel);
     if (hh && hh.partial && S.sessions[hh.cat] && S.sessions[hh.cat].id === hh.id) S.sessions[hh.cat] = null;
@@ -4678,7 +4727,9 @@ function bind(){
   document.querySelectorAll('[data-group]').forEach(b => b.addEventListener('click', () => { try { localStorage.setItem('oec-fam-'+famOf(b.dataset.group).id, b.dataset.group); } catch(e){} }));
   on('toColl', () => go('collection'));
   on('toHist2', () => go('history'));
-  on('contLast', () => { const o = ORDER.map(k=>({k,s:S.sessions[k]})).filter(x=>x.s&&x.s.started&&!x.s.finished).sort((a,b)=>b.s.touched-a.s.touched)[0]; if (o) startCat(o.k); });
+  const openLast = () => { const o = ORDER.map(k=>({k,s:S.sessions[k]})).filter(x=>x.s&&x.s.started&&!x.s.finished).sort((a,b)=>b.s.touched-a.s.touched)[0]; if (o) startCat(o.k); };
+  on('contLast', openLast);
+  on('resumeTop', openLast);
   if (UI.screen==='quiz'){
     document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.opt));
     on('prev', () => move(-1)); on('next', () => move(1));
@@ -4756,6 +4807,10 @@ document.addEventListener('keydown', e => {
 
 /* expose for testing */
 window.HOBICON = { paperPages, PAPER, SFX, Confetti, exportJSON, histAll, openHist, findHist, GROUPS, NQ, elapsed, fmtDur, S:()=>S, CATS, RARITIES, rollRarity, evaluate, answer, startCat, finishSession, go, UI, move };
+if (S.activeQuiz && CATS[S.activeQuiz] && S.sessions[S.activeQuiz] && S.sessions[S.activeQuiz].started && !S.sessions[S.activeQuiz].finished){
+  UI.group = CATS[S.activeQuiz].group;
+  UI.modal = 'resumeQuiz';
+}
 render();
 </script>
 
